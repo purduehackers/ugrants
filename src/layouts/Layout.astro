@@ -1,8 +1,58 @@
 ---
 import "../styles/global.css";
 
+const site = "https://grants.purduehackers.com";
+const title = "Purdue Hackers Microgrants (µgrants)";
 const description =
-  "grants by purdue hackers to fund your ambitious projects or artworks.";
+  "Purdue Hackers Microgrants (µgrants) are small grants from Purdue Hackers for student software, hardware, and art projects at Purdue University.";
+const canonical = new URL(Astro.url.pathname, site).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.purduehackers.com/#organization",
+      name: "Purdue Hackers",
+      url: "https://www.purduehackers.com/",
+      foundingDate: "2013",
+      description:
+        "Purdue Hackers is a student-run hacker community at Purdue University since 2013. It has 3,000+ members on Discord and 120+ people building every Friday at Hack Night in the HIVE (BHEE 270/280).",
+      sameAs: ["https://discord.gg/phack"],
+    },
+    {
+      "@type": "FundingScheme",
+      "@id": `${site}/#fundingscheme`,
+      name: "Purdue Hackers Microgrants",
+      alternateName: ["µgrants", "ugrants"],
+      url: `${site}/`,
+      description,
+      funder: { "@id": "https://www.purduehackers.com/#organization" },
+      provider: { "@id": "https://www.purduehackers.com/#organization" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site}/#website`,
+      name: "Purdue Hackers Microgrants",
+      alternateName: "µgrants",
+      url: `${site}/`,
+      description,
+      publisher: { "@id": "https://www.purduehackers.com/#organization" },
+      inLanguage: "en",
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      isPartOf: { "@id": `${site}/#website` },
+      about: { "@id": `${site}/#fundingscheme` },
+      publisher: { "@id": "https://www.purduehackers.com/#organization" },
+      inLanguage: "en",
+    },
+  ],
+};
 ---
 
 <html lang="en" data-view="list" data-chip-view="list">
@@ -12,11 +62,19 @@ const description =
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="generator" content={Astro.generator} />
         <meta name="darkreader-lock" />
-        <title>µgrants</title>
+        <title>{title}</title>
         <meta name="description" content={description} />
-        <meta property="og:title" content="µgrants" />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:site_name" content="Purdue Hackers Microgrants" />
+        <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:locale" content="en_US" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
         <link
             rel="preload"

@@ -8,6 +8,7 @@ import vercel from "@astrojs/vercel";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://grants.purduehackers.com",
   image: {
     service: {
       entrypoint: "@lib/sharpdither.ts",

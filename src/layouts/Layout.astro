@@ -1,57 +1,87 @@
 ---
 import "../styles/global.css";
-
-const site = "https://grants.purduehackers.com";
-const title = "Purdue Hackers Microgrants (µgrants)";
-const description =
-  "Purdue Hackers Microgrants (µgrants) are small grants from Purdue Hackers for student software, hardware, and art projects at Purdue University.";
-const canonical = new URL(Astro.url.pathname, site).href;
+import {
+    canonical,
+    description,
+    faqs,
+    site,
+    title,
+} from "@lib/site";
 
 const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://www.purduehackers.com/#organization",
-      name: "Purdue Hackers",
-      url: "https://www.purduehackers.com/",
-      foundingDate: "2013",
-      description:
-        "Purdue Hackers is a student-run hacker community at Purdue University since 2013. It has 3,000+ members on Discord and 120+ people building every Friday at Hack Night in the HIVE (BHEE 270/280).",
-      sameAs: ["https://discord.gg/phack"],
-    },
-    {
-      "@type": "FundingScheme",
-      "@id": `${site}/#fundingscheme`,
-      name: "Purdue Hackers Microgrants",
-      alternateName: ["µgrants", "ugrants"],
-      url: `${site}/`,
-      description,
-      funder: { "@id": "https://www.purduehackers.com/#organization" },
-      provider: { "@id": "https://www.purduehackers.com/#organization" },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${site}/#website`,
-      name: "Purdue Hackers Microgrants",
-      alternateName: "µgrants",
-      url: `${site}/`,
-      description,
-      publisher: { "@id": "https://www.purduehackers.com/#organization" },
-      inLanguage: "en",
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${canonical}#webpage`,
-      url: canonical,
-      name: title,
-      description,
-      isPartOf: { "@id": `${site}/#website` },
-      about: { "@id": `${site}/#fundingscheme` },
-      publisher: { "@id": "https://www.purduehackers.com/#organization" },
-      inLanguage: "en",
-    },
-  ],
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.purduehackers.com/#organization",
+            name: "Purdue Hackers",
+            url: "https://www.purduehackers.com",
+            foundingDate: "2013",
+            description:
+                "Purdue Hackers is a student-run hacker community at Purdue University since 2013. It has 3,000+ members on Discord and 120+ people building every Friday at Hack Night in the HIVE (BHEE 270/280).",
+            sameAs: ["https://discord.gg/phack"],
+        },
+        {
+            "@type": "NGO",
+            "@id": "https://the.afterhours.foundation/#organization",
+            name: "The Afterhours Foundation, Inc.",
+            url: "https://the.afterhours.foundation",
+            nonprofitStatus: "Nonprofit501c3",
+        },
+        {
+            "@type": "FundingScheme",
+            "@id": `${site}/#fundingscheme`,
+            name: "Purdue Hackers Microgrants",
+            alternateName: ["µgrants", "ugrants"],
+            url: canonical,
+            description,
+            amount: {
+                "@type": "MonetaryAmount",
+                currency: "USD",
+                maxValue: 1000,
+            },
+            funder: [
+                { "@id": "https://the.afterhours.foundation/#organization" },
+                { "@id": "https://www.purduehackers.com/#organization" },
+            ],
+            provider: { "@id": "https://www.purduehackers.com/#organization" },
+        },
+        {
+            "@type": "WebSite",
+            "@id": `${site}/#website`,
+            name: "Purdue Hackers Microgrants",
+            alternateName: "µgrants",
+            url: canonical,
+            description,
+            publisher: { "@id": "https://www.purduehackers.com/#organization" },
+            inLanguage: "en",
+        },
+        {
+            "@type": "WebPage",
+            "@id": `${canonical}#webpage`,
+            url: canonical,
+            name: title,
+            description,
+            isPartOf: { "@id": `${site}/#website` },
+            about: { "@id": `${site}/#fundingscheme` },
+            publisher: { "@id": "https://www.purduehackers.com/#organization" },
+            inLanguage: "en",
+        },
+        {
+            "@type": "FAQPage",
+            "@id": `${canonical}#faq`,
+            url: canonical,
+            isPartOf: { "@id": `${site}/#website` },
+            mainEntity: faqs.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: item.answer,
+                },
+            })),
+        },
+    ],
 };
 ---
 

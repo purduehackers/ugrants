@@ -1,14 +1,36 @@
 ---
 import "../styles/global.css";
 import {
-    canonical,
-    description,
+    description as homeDescription,
     faqs,
     site,
-    title,
+    title as homeTitle,
 } from "@lib/site";
 
-const jsonLd = {
+interface Props {
+    title?: string;
+    description?: string;
+    path?: string;
+    image?: string;
+    work?: Record<string, unknown>;
+}
+
+const { title = homeTitle, description = homeDescription, path = "/", image, work } = Astro.props;
+const canonical = new URL(path, site).href;
+
+const jsonLd = work ? {
+    "@context": "https://schema.org",
+    "@graph": [
+        work,
+        {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "µgrants", item: `${site}/` },
+                { "@type": "ListItem", position: 2, name: work.name, item: canonical },
+            ],
+        },
+    ],
+} : {
     "@context": "https://schema.org",
     "@graph": [
         {
@@ -100,11 +122,13 @@ const jsonLd = {
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
+        {image && <meta property="og:image" content={image} />}
+        {image && <meta property="og:image:alt" content={title} />}
         <meta property="og:locale" content="en_US" />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
 
         <link
             rel="preload"

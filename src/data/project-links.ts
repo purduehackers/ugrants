@@ -2,6 +2,10 @@
 export const projectLinks: Record<string, { label: string; href: string }[]> = {
   "2048": [
     {
+      label: "Read the SIGHORSE article",
+      href: "https://sig.horse/2025/#2048",
+    },
+    {
       label: "Exhibited at spill ≋",
       href: "https://spill.purduehackers.com/#2048-ai",
     },
@@ -29,6 +33,10 @@ export const projectLinks: Record<string, { label: string; href: string }[]> = {
     },
   ],
   qter: [
+    {
+      label: "Read the SIGHORSE article",
+      href: "https://sig.horse/2025/#qter",
+    },
     {
       label: "Exhibited at spill ≋",
       href: "https://spill.purduehackers.com/#qter-robot",

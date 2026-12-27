@@ -26,7 +26,7 @@ export const faqs = [
     {
         question: "where can i build my project?",
         answer:
-            "Meet other builders at Hack Night on Fridays at 8 PM. For tools and 3D printing, check staffed hours at The Makerspace in BHEE 280N inside the HIVE.",
+            "Meet other builders at Hack Night on Fridays at 8 PM. For tools and 3D printing, check staffed hours at The Makerspace in BHEE 280N.",
     },
 ] as const;
 

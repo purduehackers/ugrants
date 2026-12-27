@@ -26,6 +26,6 @@ export const faqs = [
     {
         question: "where can i build my project?",
         answer:
-            "Build at The Makerspace (BHEE 280N) inside the HIVE in Purdue's Electrical Engineering Building. Hack Night is every Friday at 8 PM. Purdue Hackers is the student community behind µgrants.",
+            "Build at The Makerspace in Brown Family Hall, BHEE 280N. Hack Night is every Friday at 8 PM. Purdue Hackers is the student community behind µgrants.",
     },
 ] as const;

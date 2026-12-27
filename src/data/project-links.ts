@@ -3,11 +3,11 @@ export const projectLinks: Record<string, { label: string; href: string }[]> = {
   "2048": [
     {
       label: "Read the SIGHORSE article",
-      href: "https://sig.horse/2025/#2048",
+      href: "https://sig.horse/2025-postlaunch/book.pdf#page=15",
     },
     {
       label: "Exhibited at spill ≋",
-      href: "https://spill.purduehackers.com/#2048-ai",
+      href: "https://spill.purduehackers.com/#brochure-grid",
     },
   ],
   beacons: [
@@ -17,39 +17,39 @@ export const projectLinks: Record<string, { label: string; href: string }[]> = {
     },
     {
       label: "Exhibited at spill ≋",
-      href: "https://spill.purduehackers.com/#beacons",
+      href: "https://spill.purduehackers.com/#brochure-grid",
     },
   ],
   chair: [
     {
       label: "Exhibited at spill ≋",
-      href: "https://spill.purduehackers.com/#gaming-chair",
+      href: "https://spill.purduehackers.com/#brochure-grid",
     },
   ],
   poas: [
     {
       label: "Exhibited at spill ≋",
-      href: "https://spill.purduehackers.com/#portraits-of-a-star",
+      href: "https://spill.purduehackers.com/#brochure-grid",
     },
   ],
   qter: [
     {
       label: "Read the SIGHORSE article",
-      href: "https://sig.horse/2025/#qter",
+      href: "https://sig.horse/2025-postlaunch/book.pdf#page=209",
     },
     {
       label: "Exhibited at spill ≋",
-      href: "https://spill.purduehackers.com/#qter-robot",
+      href: "https://spill.purduehackers.com/#brochure-grid",
     },
     {
       label: "Henry’s computer vision talk at BENTO 🍱",
-      href: "https://bento.purduehackers.com/#qter",
+      href: "https://www.youtube.com/watch?v=6tqaLtKiJJQ&t=8227s",
     },
   ],
   sign: [
     {
       label: "Exhibited at BURST ✷",
-      href: "https://burst.purduehackers.com/#the-sign",
+      href: "https://burst.purduehackers.com/",
     },
     {
       label: "Creator’s write-up",
@@ -59,7 +59,7 @@ export const projectLinks: Record<string, { label: string; href: string }[]> = {
   wwlb: [
     {
       label: "Exhibited at spill ≋",
-      href: "https://spill.purduehackers.com/#what-was-left-behind",
+      href: "https://spill.purduehackers.com/#brochure-grid",
     },
   ],
 };
